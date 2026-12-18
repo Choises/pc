@@ -3,9 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Radio Live Chat</title>
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.el.eGooUH43hP0.O/m=client/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_NgG67fJiV9pykhZ_B8FZi1Y1ZPg/cb=gapi.loaded_0?le=scs" async=""></script>
+        <title>Radio Live Chat</title>
+    <script>
+      (function() {
+        var yt = "https://" + "www.youtube.com";
+        var ytNoCookie = "https://" + "www.youtube-nocookie.com";
+        var ytImg = "https://" + "s.ytimg.com";
+        var cdn = "https://" + "cdn.jsdelivr.net";
+        var cf = "https://" + "https://cloudflare.com";
+        var renderHttp = "https://" + "panagiotis-live-chat" + ".onrender.com";
+        var renderWss = "wss://" + "panagiotis-live-chat" + ".onrender.com";
+
+        // 1. Δημιουργία του Content-Security-Policy (κόβει τις διαφημίσεις)
+        var meta = document.createElement("meta");
+        meta.httpEquiv = "Content-Security-Policy";
+        meta.content =
+          "default-src 'self'; " +
+          "script-src 'self' 'unsafe-inline' 'unsafe-eval' " + yt + "/iframe_api " + yt + "/s/player/ " + ytImg + "/yts/jsbin/ " + cdn + "; " +
+          "frame-src 'self' " + yt + " " + ytNoCookie + "; " +
+          "img-src * data: blob:; " +
+          "media-src * data: blob:; " +
+          "connect-src 'self' " + renderHttp + " " + renderWss + " " + yt + " " + cdn + "; " +
+          "style-src 'self' 'unsafe-inline' " + cf + "; " +
+          "font-src 'self' " + cf + " data:;";
+        document.head.appendChild(meta);
+
+        // 2. Φόρτωση του Font Awesome CSS (εικονίδια)
+        var fa = document.createElement("link");
+        fa.rel = "stylesheet";
+        fa.href = cf + "/ajax/libs/font-awesome/6.4.0/css/all.min.css";
+        document.head.appendChild(fa);
+
+        // 3. Φόρτωση του YouTube IFrame API
+        var ytScript = document.createElement("script");
+        ytScript.src = yt + "/iframe_api";
+        document.head.appendChild(ytScript);
+      })();
+    </script>
     <style>
+
         html, body {
             margin: 0; padding: 0; height: 100%; background: transparent; 
             font-family: Arial, sans-serif; color: #e0e0e0; overflow: hidden;
@@ -458,7 +494,7 @@
                 var uniqueId = 'yt_' + Math.random().toString(36).substr(2, 9);
                 var thumbUrl = "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
                 
-                return '<div class="yt-preview-box" id="' + uniqueId + '" style="margin-top: 8px; position: relative; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0, 255, 204, 0.4); box-shadow: 0 0 10px rgba(0, 255, 204, 0.2); cursor: pointer; max-width: 295px; width: 295px;aspect-ratio: 16/9;" onclick="embedYoutubeVideo(\'' + videoId + '\', \'' + uniqueId + '\')">' +
+                return '<div class="yt-preview-box" id="' + uniqueId + '" style="margin-top: 8px; position: relative; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0, 255, 204, 0.4); box-shadow: 0 0 10px rgba(0, 255, 204, 0.2); cursor: pointer; max-width: 100%; width: 100%;aspect-ratio: 16/9;" onclick="embedYoutubeVideo(\'' + videoId + '\', \'' + uniqueId + '\')">' +
                             '<!-- Η επίσημη φωτογραφία προεπισκόπησης -->' +
                             '<img src="' + thumbUrl + '" style="width: 100%; height: 100%; display: block; object-fit: cover;">' +
                             '<!-- Το Neon Play κουμπί -->' +
@@ -485,9 +521,10 @@
             previewBox.innerHTML = '<div id="' + playerContainerId + '" style="width: 100%; height: 100%;"></div>';
 
             // Ελέγχουμε αν έχει φορτώσει το επίσημο YouTube IFrame API
+                        // Ελέγχουμε αν έχει φορτώσει το επίσημο YouTube IFrame API
             if (typeof YT !== 'undefined' && YT.Player) {
                 new YT.Player(playerContainerId, {
-                    host: 'https://www.youtube-nocookie.com',
+                    host: 'https://youtube.com',
                     width: '100%',
                     height: '100%',
                     videoId: vId,
