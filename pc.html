@@ -522,7 +522,7 @@ var ytImg = h + "s." + "ytimg.com";
             var playerContainerId = elementId + '_iframe';
             previewBox.innerHTML = '<div id="' + playerContainerId + '" style="width: 100%; height: 100%;"></div>';
 
-            if (typeof YT !== 'undefined' && YT.Player) {
+                        if (typeof YT !== 'undefined' && YT.Player) {
                 new YT.Player(playerContainerId, {
                     host: ytHost,
                     width: '100%',
@@ -530,6 +530,7 @@ var ytImg = h + "s." + "ytimg.com";
                     videoId: vId,
                     playerVars: {
                         'autoplay': 1,
+                        'mute': 1,
                         'playsinline': 1,
                         'enablejsapi': 1,
                         'iv_load_policy': 3,
@@ -543,13 +544,11 @@ var ytImg = h + "s." + "ytimg.com";
                     }
                 });
             } else {
-                var fallbackUrl = ytHost + "/embed/" + vId + "?autoplay=1&playsinline=1&enablejsapi=1&iv_load_policy=3&rel=0&origin=" + encodeURIComponent(window.location.origin);
+                var fallbackUrl = ytHost + "/embed/" + vId + "?autoplay=1&mute=1&playsinline=1&enablejsapi=1&iv_load_policy=3&rel=0&origin=" + encodeURIComponent(window.location.origin);
                 previewBox.innerHTML = '<iframe src="' + fallbackUrl + '" style="width: 100%; height: 100%; border: none; display: block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-            }
-        }
-    }
-
-
+         }
+       }
+     } 
            socket.on('connect', () => {
         socket.emit('register-user', myUserId); // 🏷️ Δηλώνει την ταυτότητα του χρήστη στον server
         if (localStorage.getItem('radio_chat_banned') === 'true' && !isAdmin) {
@@ -672,9 +671,17 @@ var ytImg = h + "s." + "ytimg.com";
         }
 
 
-        messagesContainer.appendChild(msgEl);
+                messagesContainer.appendChild(msgEl);
+        
+        // 🚀 AUTOPLAY: Αν το μήνυμα περιέχει YouTube preview, το ξεκινάει αμέσως!
+        const ytBox = msgEl.querySelector('.yt-preview-box');
+        if (ytBox) {
+            ytBox.click();
+        }
+
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
         if(data.userId !== myUserId) soundReceive.play().catch(e=>'');
+
     });
 
         function sendMessage() {
