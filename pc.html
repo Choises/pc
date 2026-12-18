@@ -511,22 +511,20 @@
         });
     }
 
-    // 🎬 2. Η ΣΥΝΑΡΤΗΣΗ ΠΟΥ ΑΝΤΙΚΑΘΙΣΤΑ ΤΗΝ ΠΡΟΕΠΙΣΚΟΠΗΣΗ ΜΕ ΤΟ ΕΠΙΣΗΜΟ YT.PLAYER API
+       // 🎬 2. Η ΣΥΝΑΡΤΗΣΗ ΠΟΥ ΑΝΤΙΚΑΘΙΣΤΑ ΤΗΝ ΠΡΟΕΠΙΣΚΟΠΗΣΗ ΜΕ ΤΟ LIVE ΒΙΝΤΕΟ
     function embedYoutubeVideo(vId, elementId) {
         var previewBox = document.getElementById(elementId);
         if (previewBox) {
             previewBox.style.cursor = "default";
             previewBox.removeAttribute("onclick");
 
-            // Φτιάχνουμε ένα εσωτερικό div που θα μετατραπεί σε iframe από το YouTube API
+            var ytHost = "https://" + "https://youtube.com";
             var playerContainerId = elementId + '_iframe';
             previewBox.innerHTML = '<div id="' + playerContainerId + '" style="width: 100%; height: 100%;"></div>';
 
-            // Ελέγχουμε αν έχει φορτώσει το επίσημο YouTube IFrame API
-                        // Ελέγχουμε αν έχει φορτώσει το επίσημο YouTube IFrame API
             if (typeof YT !== 'undefined' && YT.Player) {
                 new YT.Player(playerContainerId, {
-                    host: 'https://youtube.com',
+                    host: ytHost,
                     width: '100%',
                     height: '100%',
                     videoId: vId,
@@ -545,12 +543,12 @@
                     }
                 });
             } else {
-                // Εναλλακτική λύση (fallback) αν αργήσει να φορτώσει η βιβλιοθήκη της Google
-                var fallbackUrl = "https://www.youtube-nocookie.com/embed/" + vId + "?autoplay=1&playsinline=1&enablejsapi=1&iv_load_policy=3&rel=0&origin=" + encodeURIComponent(window.location.origin);
+                var fallbackUrl = ytHost + "/embed/" + vId + "?autoplay=1&playsinline=1&enablejsapi=1&iv_load_policy=3&rel=0&origin=" + encodeURIComponent(window.location.origin);
                 previewBox.innerHTML = '<iframe src="' + fallbackUrl + '" style="width: 100%; height: 100%; border: none; display: block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
             }
         }
     }
+
 
            socket.on('connect', () => {
         socket.emit('register-user', myUserId); // 🏷️ Δηλώνει την ταυτότητα του χρήστη στον server
