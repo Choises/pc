@@ -7,9 +7,9 @@
     <script>
       (function() {
         var h = "https://";
-        var yt = h + "https://youtube.com";
-        var ytNoCookie = h + "https://youtube-nocookie.com";
-        var ytImg = h + "https://ytimg.com";
+        var yt = h + "www." + "youtube.com";
+var ytNoCookie = h + "www." + "youtube-nocookie.com";
+var ytImg = h + "s." + "ytimg.com";
         var cdn = h + "cdn.jsdelivr.net";
         var cf = h + "cdnjs." + "cloudflare.com";
         var renderHttp = h + "panagiotis-live-chat" + ".onrender.com";
@@ -518,7 +518,7 @@
             previewBox.style.cursor = "default";
             previewBox.removeAttribute("onclick");
 
-            var ytHost = "https://" + "https://youtube.com";
+            var ytHost = "https://" + "www." + "youtube.com";
             var playerContainerId = elementId + '_iframe';
             previewBox.innerHTML = '<div id="' + playerContainerId + '" style="width: 100%; height: 100%;"></div>';
 
