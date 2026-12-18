@@ -5,43 +5,7 @@
     <meta http-equiv="Content-Security-Policy" content=" default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/ https://fonts.gstatic.com/; connect-src 'self' https://xat.com/ ; img-src 'self' https://img.youtube.com/vi/ https://xat.com https://i0.xat.com/ https://i1.xat.com/ https://s0.xat.com/ https://s1.xat.com/ https://gs.xat.com/ https://images.weserv.nl/; script-src 'self' https://xat.com/ https://www.youtube.com/iframe_api https://www.youtube.com/s/player/ 'unsafe-inline' 'unsafe-eval' https://s.ytimg.com/yts/jsbin/; frame-src https://www.youtube.com/ 'self' https://xat.com/; base-uri 'self'; object-src 'none'; font-src https://fonts.gstatic.com/; form-action 'none';"> <script type="text/javascript" id="www-widgetapi-script" src="https://www.youtube.com/s/player/32ecd6ef/www-widgetapi.vflset/www-widgetapi.js" async=""></script><script src="../../box/www/xat.js"></script> <link rel="stylesheet" href="media.css"> <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Roboto:light,regular,medium,thin,italic,mediumitalic,bold;subset=cyrillic,cyrillic-ext,greek,greek-ext,latin-ext,vietnamese" title="roboto"> <script type="text/javascript" src="https://xat.com/content/js/lz-string.js"></script> <script type="text/javascript" src="media.js"></script> <script type="text/javascript" src="https://www.youtube.com/iframe_api"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <title>Radio Live Chat</title>
-    <script>
-      (function() {
-        var h = "https://";
-        var yt = h + "www." + "youtube.com";
-var ytNoCookie = h + "www." + "youtube-nocookie.com";
-var ytImg = h + "s." + "ytimg.com";
-        var cdn = h + "cdn.jsdelivr.net";
-        var cf = h + "cdnjs." + "cloudflare.com";
-        var renderHttp = h + "panagiotis-live-chat" + ".onrender.com";
-        var renderWss = "wss://" + "panagiotis-live-chat" + ".onrender.com";
-
-        // 1. Content-Security-Policy
-        var meta = document.createElement("meta");
-        meta.httpEquiv = "Content-Security-Policy";
-        meta.content =
-          "default-src 'self'; " +
-          "script-src 'self' 'unsafe-inline' 'unsafe-eval' " + yt + "/iframe_api " + yt + "/s/player/ " + ytImg + "/yts/jsbin/ " + cdn + "; " +
-          "frame-src 'self' " + yt + " " + ytNoCookie + "; " +
-          "img-src * data: blob:; " +
-          "media-src * data: blob:; " +
-          "connect-src 'self' " + renderHttp + " " + renderWss + " " + yt + " " + ytNoCookie + " " + cdn + "; " +
-          "style-src 'self' 'unsafe-inline' " + cf + "; " +
-          "font-src 'self' " + cf + " data:;";
-        document.head.appendChild(meta);
-
-        // 2. Font Awesome CSS
-        var fa = document.createElement("link");
-        fa.rel = "stylesheet";
-        fa.href = cf + "/ajax/libs/font-awesome/6.4.0/css/all.min.css";
-        document.head.appendChild(fa);
-
-        // 3. YouTube IFrame API
-        var ytScript = document.createElement("script");
-        ytScript.src = yt + "/iframe_api";
-        document.head.appendChild(ytScript);
-      })();
-    </script>
+   
     <style>
 
 
